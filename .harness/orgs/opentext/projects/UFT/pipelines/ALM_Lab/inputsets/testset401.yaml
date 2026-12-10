@@ -1,0 +1,85 @@
+inputSet:
+  name: testset401
+  tags: {}
+  identifier: testset401
+  orgIdentifier: opentext
+  projectIdentifier: UFT
+  pipeline:
+    identifier: ALM_Lab_Run
+    stages:
+      - stage:
+          identifier: ALM_Lab_Run
+          type: Deployment
+          spec:
+            execution:
+              steps:
+                - stepGroup:
+                    identifier: ALM_Lab_Run_And_Upload
+                    template:
+                      templateInputs:
+                        steps:
+                          - step:
+                              identifier: Run_FTToolsLauncher
+                              type: ShellScript
+                              spec:
+                                executionTarget:
+                                  connectorRef: DorinVM2
+                                environmentVariables:
+                                  - name: entityType
+                                    type: String
+                                    value: FUNCTIONAL_TEST_SET
+                                  - name: entityId
+                                    type: Number
+                                    value: "401"
+                                  - name: serverUrl
+                                    type: String
+                                    value: http://almrhel705.aws.swinfra.net:8080
+                                  - name: ssoEnabled
+                                    type: String
+                                    value: "no"
+                                  - name: username
+                                    type: String
+                                    value: apikey-fpkrfsimkhrnqnoiqoio
+                                  - name: password
+                                    type: Secret
+                                    value: apikey-fpkrfsimkhrnqnoiqoio
+                                  - name: clientId
+                                    type: String
+                                    value: none
+                                  - name: apiKeySecret
+                                    type: Secret
+                                    value: none
+                                  - name: domain
+                                    type: String
+                                    value: AUTOMATION
+                                  - name: project
+                                    type: String
+                                    value: CI_INTEGRATION
+                                  - name: timeslotDuration
+                                    type: Number
+                                    value: 30
+                                  - name: envConfigId
+                                    type: Number
+                                    value: 0
+                                  - name: generateJUnitReport
+                                    type: String
+                                    value: "yes"
+                                  - name: failIfNotPassed
+                                    type: String
+                                    value: "yes"
+                          - step:
+                              identifier: Upload_Files
+                              type: ShellScript
+                              spec:
+                                executionTarget:
+                                  connectorRef: DorinVM2
+                                environmentVariables:
+                                  - name: RegistryName
+                                    type: String
+                                    value: functional-testing
+                                  - name: ApiKey
+                                    type: Secret
+                                    value: account.uft_api_key
+                                  - name: cleanupTestRunFiles
+                                    type: String
+                                    value: "no"
