@@ -1,5 +1,5 @@
 pipeline:
-  name: ALM Lab Run
+  name: ALM_Lab_RunAndUpload_inline
   identifier: ALM_Lab_Run
   description: Runs ALM Lab functional test sets with FTToolsLauncher on the Windows hosts and uploads the run files to an Artifact Registry.
   projectIdentifier: UFT
